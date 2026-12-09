@@ -64,9 +64,9 @@ print(result)
 #>     Coefficient  : 30.250  (SE = 140113.493)
 #>     z-statistic  : 0.000
 #>     p-value      : 0.9998  [not significant]
-#>     Odds Ratio   : 13716359765703.211
+#>     Odds Ratio   : 13716359843192.719
 #>     95% CI (OR) : [0.000, Inf]
-#>     Interpretation: each unit increase in study_hours increases the odds by 1371635976570221.0%.
+#>     Interpretation: each unit increase in study_hours increases the odds by 1371635984319172.0%.
 #> 
 #>   attendance
 #>     Coefficient  : -2.253  (SE = 18616.367)

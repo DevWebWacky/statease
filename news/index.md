@@ -2,6 +2,8 @@
 
 ## statease 1.4.0
 
+CRAN release: 2026-08-20
+
 ## statease 1.3.0
 
 CRAN release: 2026-07-02

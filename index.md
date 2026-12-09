@@ -48,13 +48,6 @@ For the development version from GitHub:
 devtools::install_github("DevWebWacky/statease")
 ```
 
-## Live App
-
-Try statease directly in your browser without installing R:
-
-🌐 [Launch statease Shiny
-App](https://devwebwacky.shinyapps.io/statease/)
-
 ## Functions
 
 | Function | What it does |

@@ -262,6 +262,8 @@ ui <- dashboardPage(
                         value = 0.95, step = 0.01),
             textInput("ttest_varname", "Variable Label",
                       value = "Variable"),
+            textInput("ttest_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("ttest_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -303,6 +305,8 @@ ui <- dashboardPage(
             sliderInput("anova_conf", "Confidence Level",
                         min = 0.90, max = 0.99,
                         value = 0.95, step = 0.01),
+            textInput("anova_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("anova_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -348,6 +352,8 @@ ui <- dashboardPage(
             sliderInput("anova2_conf", "Confidence Level",
                         min = 0.90, max = 0.99,
                         value = 0.95, step = 0.01),
+            textInput("anova2_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("anova2_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -430,6 +436,8 @@ ui <- dashboardPage(
             sliderInput("chisq_conf", "Confidence Level",
                         min = 0.90, max = 0.99,
                         value = 0.95, step = 0.01),
+            textInput("chisq_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("chisq_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -479,6 +487,8 @@ ui <- dashboardPage(
                       value = "Variable 1"),
             textInput("cor_var2", "Variable 2 Label",
                       value = "Variable 2"),
+            textInput("cor_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("cor_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -526,6 +536,8 @@ ui <- dashboardPage(
             sliderInput("reg_conf", "Confidence Level",
                         min = 0.90, max = 0.99,
                         value = 0.95, step = 0.01),
+            textInput("reg_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("reg_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -575,6 +587,8 @@ ui <- dashboardPage(
                         value = 0.95, step = 0.01),
             textInput("np_varname", "Variable Label",
                       value = "Variable"),
+            textInput("np_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("np_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -617,6 +631,8 @@ ui <- dashboardPage(
             sliderInput("friedman_conf", "Confidence Level",
                         min = 0.90, max = 0.99,
                         value = 0.95, step = 0.01),
+            textInput("friedman_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("friedman_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -661,6 +677,8 @@ ui <- dashboardPage(
             sliderInput("fisher_conf", "Confidence Level",
                         min = 0.90, max = 0.99,
                         value = 0.95, step = 0.01),
+            textInput("fisher_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("fisher_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -702,6 +720,8 @@ ui <- dashboardPage(
             sliderInput("mcnemar_conf", "Confidence Level",
                         min = 0.90, max = 0.99,
                         value = 0.95, step = 0.01),
+            textInput("mcnemar_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("mcnemar_run", "Run Analysis",
                          class = "btn btn-primary btn-block",
                          icon = icon("play"))
@@ -909,6 +929,8 @@ ui <- dashboardPage(
                         value = 0.95, step = 0.01),
             textInput("auto_varname", "Variable Label",
                       value = "Variable"),
+            textInput("auto_context", "Study design / sampling context (optional)",
+                      placeholder = "e.g. observational sample, not randomised"),
             actionButton("auto_run", "Auto Analyze",
                          class = "btn btn-primary btn-block",
                          icon = icon("wand-magic-sparkles"))
@@ -953,7 +975,7 @@ ui <- dashboardPage(
             p("Uwakmfon Usen Paul"),
             hr(),
             h4("Version"),
-            p("1.3.0"),
+            p(as.character(utils::packageVersion("statease"))),
             hr(),
             h4("Links"),
             tags$a(href = "https://cran.r-project.org/package=statease",
@@ -983,6 +1005,10 @@ server <- function(input, output, session) {
     paste(capture.output(expr), collapse = "\n")
   }
 
+  get_context <- function(txt) {
+    if (is.null(txt) || !nzchar(trimws(txt))) NULL else trimws(txt)
+  }
+
   # Helper: read uploaded CSV
   read_csv_file <- function(file_input) {
     req(file_input)
@@ -991,10 +1017,7 @@ server <- function(input, output, session) {
 
   #Citation
   output$citation_text <- renderText({
-    'Paul U (2026). statease: Simplified Statistical
-Analysis with Plain-English Interpretation.
-R package version 1.3.0
-https://cran.r-project.org/package=statease'
+    paste(format(citation("statease"), style = "text"), collapse = "\n")
   })
 
   #Descriptive Statistics
@@ -1059,22 +1082,23 @@ https://cran.r-project.org/package=statease'
     req(ttest_data(), input$ttest_x)
     x <- ttest_data()[[input$ttest_x]]
 
+    ctx <- get_context(input$ttest_context)
     result <- if (input$ttest_type == "onesample") {
       ttest_interpret(x, mu = input$ttest_mu,
                       conf.level = input$ttest_conf,
-                      var_name = input$ttest_varname)
+                      var_name = input$ttest_varname, context = ctx)
     } else if (input$ttest_type == "paired") {
       req(input$ttest_y)
       y <- ttest_data()[[input$ttest_y]]
       ttest_interpret(x, y, paired = TRUE,
                       conf.level = input$ttest_conf,
-                      var_name = input$ttest_varname)
+                      var_name = input$ttest_varname, context = ctx)
     } else {
       req(input$ttest_y)
       y <- ttest_data()[[input$ttest_y]]
       ttest_interpret(x, y, paired = FALSE,
                       conf.level = input$ttest_conf,
-                      var_name = input$ttest_varname)
+                      var_name = input$ttest_varname, context = ctx)
     }
     capture_output(print(result))
   })
@@ -1114,9 +1138,10 @@ https://cran.r-project.org/package=statease'
     formula <- as.formula(
       paste(input$anova_outcome, "~", input$anova_group)
     )
+    ctx <- get_context(input$anova_context)
     result <- anova_interpret(formula,
                               data = anova_data(),
-                              conf.level = input$anova_conf)
+                              conf.level = input$anova_conf, context = ctx)
     capture_output(print(result))
   })
 
@@ -1164,10 +1189,11 @@ https://cran.r-project.org/package=statease'
       input$anova2_group1, "*",
       input$anova2_group2
     ))
+    ctx <- get_context(input$anova2_context)
     result <- anova2_interpret(formula,
                                data = anova2_data(),
                                conf.level = input$anova2_conf,
-                               type = input$anova2_type)
+                               type = input$anova2_type, context = ctx)
     capture_output(print(result))
   })
 
@@ -1246,10 +1272,11 @@ https://cran.r-project.org/package=statease'
 
   chisq_result_text <- eventReactive(input$chisq_run, {
     req(chisq_data(), input$chisq_x, input$chisq_y)
+    ctx <- get_context(input$chisq_context)
     result <- chisq_interpret(
       chisq_data()[[input$chisq_x]],
       chisq_data()[[input$chisq_y]],
-      conf.level = input$chisq_conf
+      conf.level = input$chisq_conf, context = ctx
     )
     capture_output(print(result))
   })
@@ -1287,13 +1314,15 @@ https://cran.r-project.org/package=statease'
 
   cor_result_text <- eventReactive(input$cor_run, {
     req(cor_data(), input$cor_x, input$cor_y)
+    ctx <- get_context(input$cor_context)
     result <- cor_interpret(
       cor_data()[[input$cor_x]],
       cor_data()[[input$cor_y]],
       method    = input$cor_method,
       conf.level = input$cor_conf,
       var1_name = input$cor_var1,
-      var2_name = input$cor_var2
+      var2_name = input$cor_var2,
+      context   = ctx
     )
     capture_output(print(result))
   })
@@ -1341,18 +1370,19 @@ https://cran.r-project.org/package=statease'
     formula    <- as.formula(
       paste(input$reg_outcome, "~", predictors)
     )
+    ctx <- get_context(input$reg_context)
     result <- if (input$reg_type == "logistic") {
       logistic_interpret(formula,
                          data = reg_data(),
-                         conf.level = input$reg_conf)
+                         conf.level = input$reg_conf, context = ctx)
     } else if (input$reg_type == "multiple") {
       mlr_interpret(formula,
                     data = reg_data(),
-                    conf.level = input$reg_conf)
+                    conf.level = input$reg_conf, context = ctx)
     } else {
       reg_interpret(formula,
                     data = reg_data(),
-                    conf.level = input$reg_conf)
+                    conf.level = input$reg_conf, context = ctx)
     }
     capture_output(print(result))
   })
@@ -1396,19 +1426,20 @@ https://cran.r-project.org/package=statease'
   np_result_text <- eventReactive(input$np_run, {
     req(np_data(), input$np_x, input$np_y)
 
+    ctx <- get_context(input$np_context)
     result <- if (input$np_type == "mannwhitney") {
       mannwhitney_interpret(
         np_data()[[input$np_x]],
         np_data()[[input$np_y]],
         conf.level = input$np_conf,
-        var_name   = input$np_varname
+        var_name   = input$np_varname, context = ctx
       )
     } else if (input$np_type == "wilcoxon") {
       wilcoxon_interpret(
         np_data()[[input$np_x]],
         np_data()[[input$np_y]],
         conf.level = input$np_conf,
-        var_name   = input$np_varname
+        var_name   = input$np_varname, context = ctx
       )
     } else {
       formula <- as.formula(
@@ -1416,7 +1447,7 @@ https://cran.r-project.org/package=statease'
       )
       kruskal_interpret(formula,
                         data = np_data(),
-                        conf.level = input$np_conf)
+                        conf.level = input$np_conf, context = ctx)
     }
     capture_output(print(result))
   })
@@ -1465,9 +1496,11 @@ https://cran.r-project.org/package=statease'
       input$friedman_time, "|",
       input$friedman_subject
     ))
+    ctx <- get_context(input$friedman_context)
     result <- friedman_interpret(formula,
                                  data = friedman_data(),
-                                 conf.level = input$friedman_conf)
+                                 conf.level = input$friedman_conf,
+                                 context = ctx)
     capture_output(print(result))
   })
 
@@ -1502,11 +1535,13 @@ https://cran.r-project.org/package=statease'
 
   fisher_result_text <- eventReactive(input$fisher_run, {
     req(fisher_data(), input$fisher_x, input$fisher_y)
+    ctx <- get_context(input$fisher_context)
     result <- fisher_interpret(
       fisher_data()[[input$fisher_x]],
       fisher_data()[[input$fisher_y]],
       conf.level = input$fisher_conf,
-      simulate.p.value = input$fisher_simulate
+      simulate.p.value = input$fisher_simulate,
+      context = ctx
     )
     capture_output(print(result))
   })
@@ -1542,10 +1577,11 @@ https://cran.r-project.org/package=statease'
 
   mcnemar_result_text <- eventReactive(input$mcnemar_run, {
     req(mcnemar_data(), input$mcnemar_x, input$mcnemar_y)
+    ctx <- get_context(input$mcnemar_context)
     result <- mcnemar_interpret(
       mcnemar_data()[[input$mcnemar_x]],
       mcnemar_data()[[input$mcnemar_y]],
-      conf.level = input$mcnemar_conf
+      conf.level = input$mcnemar_conf, context = ctx
     )
     capture_output(print(result))
   })
@@ -1785,18 +1821,21 @@ https://cran.r-project.org/package=statease'
       NULL
     }
 
+    ctx <- get_context(input$auto_context)
     result_text <- capture.output({
       if (is.null(y)) {
         analyze(x        = x,
                 nonparam = input$auto_nonparam,
                 conf.level = input$auto_conf,
-                var_name = input$auto_varname)
+                var_name = input$auto_varname,
+                context  = ctx)
       } else {
         analyze(x        = x,
                 y        = y,
                 nonparam = input$auto_nonparam,
                 conf.level = input$auto_conf,
-                var_name = input$auto_varname)
+                var_name = input$auto_varname,
+                context  = ctx)
       }
     })
     paste(result_text, collapse = "\n")

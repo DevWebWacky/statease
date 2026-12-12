@@ -64,6 +64,7 @@ print(result)
 #>     Normality (Group: B)    : PASSED   (Shapiro-Wilk p = 0.522)
 #>     Normality (Group: C)    : PASSED   (Shapiro-Wilk p = 0.546)
 #>     Equal variances         : PASSED   (Bartlett's p = 0.715)
+#>     Outliers (1.5 x IQR)    : PASSED   (no values outside 1.5 x IQR)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the

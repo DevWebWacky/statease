@@ -161,6 +161,7 @@ analyze(x = c(23,45,12,67,34), y = c(19,38,22,51,29))
 #>     Normality (x)         : PASSED   (Shapiro-Wilk p = 0.928)
 #>     Normality (y)         : PASSED   (Shapiro-Wilk p = 0.637)
 #>     Equal variances       : PASSED   (F-test p = 0.367)
+#>     Outliers (1.5 x IQR)  : PASSED   (no values outside 1.5 x IQR)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -205,6 +206,7 @@ analyze(formula = score ~ group, data = df)
 #>     Normality (Group: B)    : PASSED   (Shapiro-Wilk p = 0.522)
 #>     Normality (Group: C)    : PASSED   (Shapiro-Wilk p = 0.546)
 #>     Equal variances         : PASSED   (Bartlett's p = 0.715)
+#>     Outliers (1.5 x IQR)    : PASSED   (no values outside 1.5 x IQR)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the

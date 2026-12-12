@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">statease</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,7 +65,7 @@
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
 <p><strong>statease</strong> runs common statistical tests and returns each result together with a plain-English interpretation, the effect size, the significance decision, and, as of v1.4.0, a set of assumption checks relevant to that specific test, shown by default rather than as an optional extra step.</p>
-<p>statease does not replace statistical judgment. It cannot know your study design, whether your sample was randomly selected, or whether an assumption violation matters for your particular use case, no automated tool can. What it does is surface the diagnostic information a careful analyst would normally have to compute separately (normality, variance homogeneity, multicollinearity, and several others depending on the test), clearly labelled as <strong>PASSED</strong>, <strong>WARNING</strong>, or <strong>NOTE</strong>, so that information is in front of you at the moment you read the result rather than something you have to remember to go check yourself.</p>
+<p>statease does not replace statistical judgment. It cannot know your study design, whether your sample was randomly selected, or whether an assumption violation matters for your particular use case, no automated tool can. What it does is surface the diagnostic information a careful analyst would normally have to compute separately (normality, variance homogeneity, multicollinearity, outliers, and several others depending on the test), clearly labelled as <strong>PASSED</strong>, <strong>WARNING</strong>, or <strong>NOTE</strong>, so that information is in front of you at the moment you read the result rather than something you have to remember to go check yourself.</p>
 <p>You can also describe your study design in a sentence, and statease will echo it back alongside the interpretation as a reminder to read the result in that context:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/ttest_interpret.html">ttest_interpret</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, context <span class="op">=</span> <span class="st">"observational sample, not randomized"</span><span class="op">)</span></span></code></pre></div>
@@ -79,6 +79,14 @@
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"DevWebWacky/statease"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="interactive-app">Interactive app<a class="anchor" aria-label="anchor" href="#interactive-app"></a>
+</h2>
+<p>If you prefer point-and-click, statease includes a Shiny app that runs the same functions on a CSV file you upload:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">statease</span><span class="fu">::</span><span class="fu">run_app</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>It needs the shinydashboard, shinyjs and DT packages installed; <code>run_app()</code> tells you if any are missing.</p>
 </div>
 <div class="section level2">
 <h2 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a>
@@ -95,7 +103,7 @@
 <tbody>
 <tr>
 <td><code><a href="reference/analyze.html">analyze()</a></code></td>
-<td>Master function - auto-detects and runs the right test</td>
+<td>Master function - auto-detects and runs the right test, including logistic regression for binary outcomes</td>
 </tr>
 <tr>
 <td><code><a href="reference/describe.html">describe()</a></code></td>
@@ -143,7 +151,7 @@
 </tr>
 <tr>
 <td><code><a href="reference/logistic_interpret.html">logistic_interpret()</a></code></td>
-<td>Logistic regression with odds ratios and a separation diagnostic</td>
+<td>Logistic regression with odds ratios, the modelled event stated explicitly, and a separation diagnostic</td>
 </tr>
 <tr>
 <td><code><a href="reference/mannwhitney_interpret.html">mannwhitney_interpret()</a></code></td>
@@ -173,6 +181,10 @@
 <td><code><a href="reference/interpret_p.html">interpret_p()</a></code></td>
 <td>Standalone p-value interpreter</td>
 </tr>
+<tr>
+<td><code>run_app()</code></td>
+<td>Launch the point-and-click Shiny app</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -182,7 +194,7 @@
 <div class="section level3">
 <h3 id="one-command-does-it-all">One command does it all<a class="anchor" aria-label="anchor" href="#one-command-does-it-all"></a>
 </h3>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/DevWebWacky/statease" class="external-link">statease</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Descriptive statistics</span></span>
@@ -247,6 +259,7 @@
     Normality (Group 1)    : PASSED   (Shapiro-Wilk p = 0.342)
     Normality (Group 2)    : WARNING  (Shapiro-Wilk p = 0.012, may not be normal)
     Equal variances        : PASSED   (Levene's p = 0.501)
+    Outliers (1.5 x IQR)   : NOTE     (1 of 20 values outside 1.5 x IQR (x: 1); inspect these values before relying on the result)
 
   NOTE: Assumption checks are diagnostic tools and may be
   influenced by sample size and other characteristics of the
@@ -254,7 +267,7 @@
   satisfied, and a warning does not automatically invalidate
   the analysis. Interpret these results alongside your
   knowledge of the data.</code></pre>
-<p>Checks are labelled one of three ways: - <strong>PASSED</strong> : the package tested this and found no evidence of a problem - <strong>WARNING</strong> : the package detected something worth your attention - <strong>NOTE</strong> : something relevant to interpretation that the package cannot test automatically (independence of observations, for example, is a property of how the data was collected, not something computable from the numbers themselves)</p>
+<p>Checks are labelled one of three ways: - <strong>PASSED</strong> : the package tested this and found no evidence of a problem - <strong>WARNING</strong> : the package detected something worth your attention - <strong>NOTE</strong> — something relevant to interpretation that the package either cannot test (independence of observations is a property of how the data was collected) or can flag but cannot judge (whether an extreme value is a data error or a real observation)</p>
 </div>
 </div>
 <div class="section level2">
@@ -265,6 +278,20 @@
 <div class="section level2">
 <h2 id="changelog">Changelog<a class="anchor" aria-label="anchor" href="#changelog"></a>
 </h2>
+<div class="section level3">
+<h3 id="v150">v1.5.0<a class="anchor" aria-label="anchor" href="#v150"></a>
+</h3>
+<ul>
+<li>
+<code><a href="reference/analyze.html">analyze()</a></code> routes binary outcomes with a numeric predictor to logistic regression</li>
+<li>
+<code><a href="reference/logistic_interpret.html">logistic_interpret()</a></code> accepts text and factor outcomes and states which level is modelled as the event</li>
+<li>Outlier notes added to the assumption checks</li>
+<li>Bundled Shiny app: context box on every analysis tab, dynamic version display, and a clear message when suggested packages are missing</li>
+<li>Hosted web version of the app removed; use <code>statease::run_app()</code>
+</li>
+</ul>
+</div>
 <div class="section level3">
 <h3 id="v140">v1.4.0<a class="anchor" aria-label="anchor" href="#v140"></a>
 </h3>
@@ -294,7 +321,7 @@
 <li>Added <code><a href="reference/friedman_interpret.html">friedman_interpret()</a></code> for Friedman Test</li>
 <li>Added <code><a href="reference/check_assumptions.html">check_assumptions()</a></code> for automated assumption checking</li>
 <li>Added <code><a href="reference/power_interpret.html">power_interpret()</a></code> for power analysis and sample size</li>
-<li>Added Shiny app via <code><a href="reference/run_app.html">run_app()</a></code> for point-and-click analysis</li>
+<li>Added Shiny app via <code>run_app()</code> for point-and-click analysis</li>
 <li>Updated <code><a href="reference/analyze.html">analyze()</a></code> with <code>check</code> and <code>test_type</code> arguments</li>
 </ul>
 </div>

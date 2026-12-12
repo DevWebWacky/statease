@@ -63,6 +63,7 @@ print(result)
 #>     Normality (residuals)   : PASSED   (Shapiro-Wilk p = 0.759)
 #>     Homoscedasticity        : PASSED   (non-constant variance test p = 0.385)
 #>     Residual independence   : PASSED   (Durbin-Watson DW = 2.21, p = 0.710)
+#>     Outliers (residuals)    : PASSED   (no observations with |standardized residual| > 3)
 #>     Multicollinearity (VIF) : WARNING  (max VIF = 10.0, threshold = 5)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be

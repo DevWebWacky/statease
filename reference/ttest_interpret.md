@@ -76,6 +76,7 @@ print(result)
 #>     Normality (x)         : PASSED   (Shapiro-Wilk p = 0.928)
 #>     Normality (y)         : PASSED   (Shapiro-Wilk p = 0.637)
 #>     Equal variances       : PASSED   (F-test p = 0.367)
+#>     Outliers (1.5 x IQR)  : PASSED   (no values outside 1.5 x IQR)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the

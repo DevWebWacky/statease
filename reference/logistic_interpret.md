@@ -34,6 +34,13 @@ results and interpretation. Use
 [`print()`](https://rdrr.io/r/base/print.html) to display the formatted
 report.
 
+## Details
+
+For a numeric outcome, 1 is the event and 0 the reference. For a text or
+factor outcome, the second level (alphabetically, unless the factor
+levels have been set) is modelled as the event. The report always states
+which level was modelled.
+
 ## Examples
 
 ``` r
@@ -45,11 +52,11 @@ df <- data.frame(
 result <- logistic_interpret(passed ~ study_hours + attendance, data = df)
 #> Warning: Sample size is small (n < 20). Interpret results with caution.
 #> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
-#> Waiting for profiling to be done...
 print(result)
 #> 
 #> -- statease Logistic Regression Report --------------------------
 #>   Outcome      : passed
+#>   Event modeled: 1 (compared with 0)
 #>   Predictors   : study_hours, attendance
 #>   N            : 15
 #> -----------------------------------------------------------------

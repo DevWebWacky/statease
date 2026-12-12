@@ -67,6 +67,7 @@ print(result)
 #>     Normality (residuals)   : PASSED   (Shapiro-Wilk p = 0.642)
 #>     Homoscedasticity        : PASSED   (non-constant variance test p = 0.363)
 #>     Residual independence   : PASSED   (Durbin-Watson DW = 1.84, p = 0.682)
+#>     Outliers (residuals)    : PASSED   (no observations with |standardized residual| > 3)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the

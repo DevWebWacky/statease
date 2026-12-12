@@ -19,10 +19,10 @@ study design, whether your sample was randomly selected, or whether an
 assumption violation matters for your particular use case, no automated
 tool can. What it does is surface the diagnostic information a careful
 analyst would normally have to compute separately (normality, variance
-homogeneity, multicollinearity, and several others depending on the
-test), clearly labelled as **PASSED**, **WARNING**, or **NOTE**, so that
-information is in front of you at the moment you read the result rather
-than something you have to remember to go check yourself.
+homogeneity, multicollinearity, outliers, and several others depending
+on the test), clearly labelled as **PASSED**, **WARNING**, or **NOTE**,
+so that information is in front of you at the moment you read the result
+rather than something you have to remember to go check yourself.
 
 You can also describe your study design in a sentence, and statease will
 echo it back alongside the interpretation as a reminder to read the
@@ -48,11 +48,24 @@ For the development version from GitHub:
 devtools::install_github("DevWebWacky/statease")
 ```
 
+## Interactive app
+
+If you prefer point-and-click, statease includes a Shiny app that runs
+the same functions on a CSV file you upload:
+
+``` r
+
+statease::run_app()
+```
+
+It needs the shinydashboard, shinyjs and DT packages installed;
+`run_app()` tells you if any are missing.
+
 ## Functions
 
 | Function | What it does |
 |----|----|
-| [`analyze()`](https://devwebwacky.github.io/statease/reference/analyze.md) | Master function - auto-detects and runs the right test |
+| [`analyze()`](https://devwebwacky.github.io/statease/reference/analyze.md) | Master function - auto-detects and runs the right test, including logistic regression for binary outcomes |
 | [`describe()`](https://devwebwacky.github.io/statease/reference/describe.md) | Descriptive statistics with interpretation |
 | [`ttest_interpret()`](https://devwebwacky.github.io/statease/reference/ttest_interpret.md) | T-tests, with normality and variance checks by default |
 | [`anova_interpret()`](https://devwebwacky.github.io/statease/reference/anova_interpret.md) | One-way ANOVA with Tukey post-hoc, eta squared, and assumption checks |
@@ -64,7 +77,7 @@ devtools::install_github("DevWebWacky/statease")
 | [`cor_interpret()`](https://devwebwacky.github.io/statease/reference/cor_interpret.md) | Correlation (Pearson, Spearman, Kendall) with linearity notes |
 | [`reg_interpret()`](https://devwebwacky.github.io/statease/reference/reg_interpret.md) | Simple linear regression with normality, homoscedasticity, and independence checks |
 | [`mlr_interpret()`](https://devwebwacky.github.io/statease/reference/mlr_interpret.md) | Multiple linear regression, adding multicollinearity (VIF) checks |
-| [`logistic_interpret()`](https://devwebwacky.github.io/statease/reference/logistic_interpret.md) | Logistic regression with odds ratios and a separation diagnostic |
+| [`logistic_interpret()`](https://devwebwacky.github.io/statease/reference/logistic_interpret.md) | Logistic regression with odds ratios, the modelled event stated explicitly, and a separation diagnostic |
 | [`mannwhitney_interpret()`](https://devwebwacky.github.io/statease/reference/mannwhitney_interpret.md) | Mann-Whitney U test (non-parametric) |
 | [`wilcoxon_interpret()`](https://devwebwacky.github.io/statease/reference/wilcoxon_interpret.md) | Wilcoxon Signed Rank test (non-parametric) |
 | [`kruskal_interpret()`](https://devwebwacky.github.io/statease/reference/kruskal_interpret.md) | Kruskal-Wallis test with post-hoc comparisons |
@@ -72,6 +85,7 @@ devtools::install_github("DevWebWacky/statease")
 | [`check_assumptions()`](https://devwebwacky.github.io/statease/reference/check_assumptions.md) | Run the same assumption checks on their own, before choosing a test |
 | [`power_interpret()`](https://devwebwacky.github.io/statease/reference/power_interpret.md) | Statistical power analysis and sample size calculation |
 | [`interpret_p()`](https://devwebwacky.github.io/statease/reference/interpret_p.md) | Standalone p-value interpreter |
+| `run_app()` | Launch the point-and-click Shiny app |
 
 ## Usage
 
@@ -145,6 +159,7 @@ automatically, whether or not anything is wrong:
         Normality (Group 1)    : PASSED   (Shapiro-Wilk p = 0.342)
         Normality (Group 2)    : WARNING  (Shapiro-Wilk p = 0.012, may not be normal)
         Equal variances        : PASSED   (Levene's p = 0.501)
+        Outliers (1.5 x IQR)   : NOTE     (1 of 20 values outside 1.5 x IQR (x: 1); inspect these values before relying on the result)
 
       NOTE: Assumption checks are diagnostic tools and may be
       influenced by sample size and other characteristics of the
@@ -155,11 +170,11 @@ automatically, whether or not anything is wrong:
 
 Checks are labelled one of three ways: - **PASSED** : the package tested
 this and found no evidence of a problem - **WARNING** : the package
-detected something worth your attention - **NOTE** : something relevant
-to interpretation that the package cannot test automatically
-(independence of observations, for example, is a property of how the
-data was collected, not something computable from the numbers
-themselves)
+detected something worth your attention - **NOTE** — something relevant
+to interpretation that the package either cannot test (independence of
+observations is a property of how the data was collected) or can flag
+but cannot judge (whether an extreme value is a data error or a real
+observation)
 
 ## Why statease?
 
@@ -171,6 +186,18 @@ output without skipping diagnostics - Educators teaching statistical
 concepts
 
 ## Changelog
+
+### v1.5.0
+
+- [`analyze()`](https://devwebwacky.github.io/statease/reference/analyze.md)
+  routes binary outcomes with a numeric predictor to logistic regression
+- [`logistic_interpret()`](https://devwebwacky.github.io/statease/reference/logistic_interpret.md)
+  accepts text and factor outcomes and states which level is modelled as
+  the event
+- Outlier notes added to the assumption checks
+- Bundled Shiny app: context box on every analysis tab, dynamic version
+  display, and a clear message when suggested packages are missing
+- Hosted web version of the app removed; use `statease::run_app()`
 
 ### v1.4.0
 
@@ -230,9 +257,7 @@ concepts
 - Added
   [`power_interpret()`](https://devwebwacky.github.io/statease/reference/power_interpret.md)
   for power analysis and sample size
-- Added Shiny app via
-  [`run_app()`](https://devwebwacky.github.io/statease/reference/run_app.md)
-  for point-and-click analysis
+- Added Shiny app via `run_app()` for point-and-click analysis
 - Updated
   [`analyze()`](https://devwebwacky.github.io/statease/reference/analyze.md)
   with `check` and `test_type` arguments
@@ -337,8 +362,6 @@ MIT
   : Power Analysis with Plain English Interpretation
 - [`reg_interpret()`](https://devwebwacky.github.io/statease/reference/reg_interpret.md)
   : Simple Linear Regression with Plain-English Interpretation
-- [`run_app()`](https://devwebwacky.github.io/statease/reference/run_app.md)
-  : Launch the statease Shiny App
 - [`statease-package`](https://devwebwacky.github.io/statease/reference/statease.md)
   [`statease`](https://devwebwacky.github.io/statease/reference/statease.md)
   : statease: Simplified Statistical Analysis with Plain-English

@@ -138,6 +138,7 @@ print(result)
 #>     Normality (x)         : PASSED   (Shapiro-Wilk p = 0.050)
 #>     Normality (y)         : PASSED   (Shapiro-Wilk p = 0.156)
 #>     Equal variances       : PASSED   (F-test p = 0.937)
+#>     Outliers (1.5 x IQR)  : NOTE     (1 of 90 values outside 1.5 x IQR (y: 1); inspect these values before relying on the result)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -180,6 +181,7 @@ print(result)
 #> -----------------------------------------------------------------
 #>   Assumption Checks:
 #>     Normality (x)         : WARNING  (Shapiro-Wilk p = 0.005, may not be normal)
+#>     Outliers (1.5 x IQR)  : NOTE     (1 of 90 values outside 1.5 x IQR; inspect these values before relying on the result)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -224,6 +226,7 @@ print(result)
 #>   Assumption Checks:
 #>     Normality (x)         : WARNING  (Shapiro-Wilk p = 0.005, may not be normal)
 #>     Normality (y)         : PASSED   (Shapiro-Wilk p = 0.282)
+#>     Outliers (1.5 x IQR)  : NOTE     (5 of 90 values outside 1.5 x IQR; inspect these values before relying on the result)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -273,6 +276,7 @@ print(result)
 #>     Normality (Group: Online): PASSED   (Shapiro-Wilk p = 0.074)
 #>     Normality (Group: Traditional): PASSED   (Shapiro-Wilk p = 0.340)
 #>     Equal variances         : WARNING  (Bartlett's p = 0.042 (unequal variances))
+#>     Outliers (1.5 x IQR)    : NOTE     (2 of 90 values outside 1.5 x IQR (Online: 1, Traditional: 1); inspect these values before relying on the result)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -343,6 +347,7 @@ print(result)
 #>   Assumption Checks:
 #>     Normality (residuals)   : PASSED   (Shapiro-Wilk p = 0.181)
 #>     Equal variances (cells) : PASSED   (Bartlett's p = 0.104)
+#>     Outliers (residuals)    : PASSED   (no observations with |standardized residual| > 3)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -511,6 +516,7 @@ print(result)
 #>     Normality (x)           : PASSED   (Shapiro-Wilk p = 0.282, Pearson only)
 #>     Normality (y)           : WARNING  (Shapiro-Wilk p = 0.005, Pearson only, may not be normal)
 #>     Linearity               : NOTE     (visual inspection is recommended, not testable numerically)
+#>     Outliers (1.5 x IQR)    : NOTE     (2 of 180 values outside 1.5 x IQR (Pre-Test Score: 1, Exam Score: 1); inspect these values before relying on the result)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -521,8 +527,8 @@ print(result)
 #> -----------------------------------------------------------------
 #>   Interpretation:
 #>   The correlation is not statistically significant (p = 0.9720 > alpha 0.05).
-#>   The relationship between Pre-Test Score and Exam Score is
-#>   negligible and negative (as one variable increases, the other tends to decrease) in direction.
+#>   The relationship between Pre-Test Score and Exam Score is negligible,
+#>   and its direction is negative (as one variable increases, the other tends to decrease).
 #> 
 #>   WARNING: One or both variables may not be normally distributed. Consider using method = 'spearman' instead.
 #> -----------------------------------------------------------------
@@ -555,6 +561,7 @@ print(result)
 #> -----------------------------------------------------------------
 #>   Assumption Checks:
 #>     Linearity               : NOTE     (visual inspection is recommended, not testable numerically)
+#>     Outliers (1.5 x IQR)    : NOTE     (2 of 180 values outside 1.5 x IQR (Pre-Test Score: 1, Exam Score: 1); inspect these values before relying on the result)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -565,8 +572,8 @@ print(result)
 #> -----------------------------------------------------------------
 #>   Interpretation:
 #>   The correlation is not statistically significant (p = 0.4826 > alpha 0.05).
-#>   The relationship between Pre-Test Score and Exam Score is
-#>   negligible and positive (as one variable increases, the other tends to increase) in direction.
+#>   The relationship between Pre-Test Score and Exam Score is negligible,
+#>   and its direction is positive (as one variable increases, the other tends to increase).
 #> -----------------------------------------------------------------
 ```
 
@@ -608,6 +615,7 @@ print(result)
 #>     Normality (residuals)   : WARNING  (Shapiro-Wilk p = 0.006, may not be normal)
 #>     Homoscedasticity        : PASSED   (non-constant variance test p = 0.413)
 #>     Residual independence   : WARNING  (Durbin-Watson DW = 1.47, p = 0.010, possible autocorrelation)
+#>     Outliers (residuals)    : PASSED   (no observations with |standardized residual| > 3)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -656,6 +664,7 @@ print(result)
 #>     Normality (residuals)   : WARNING  (Shapiro-Wilk p = 0.005, may not be normal)
 #>     Homoscedasticity        : PASSED   (non-constant variance test p = 0.105)
 #>     Residual independence   : WARNING  (Durbin-Watson DW = 1.48, p = 0.010, possible autocorrelation)
+#>     Outliers (residuals)    : PASSED   (no observations with |standardized residual| > 3)
 #>     Multicollinearity (VIF) : PASSED   (max VIF = 1.0, threshold = 5)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
@@ -702,11 +711,11 @@ result <- logistic_interpret(
   passed ~ pre_test + age,
   data = tutorial_data
 )
-#> Waiting for profiling to be done...
 print(result)
 #> 
 #> -- statease Logistic Regression Report --------------------------
 #>   Outcome      : passed
+#>   Event modeled: 1 (compared with 0)
 #>   Predictors   : pre_test, age
 #>   N            : 90
 #> -----------------------------------------------------------------
@@ -986,6 +995,7 @@ analyze(
 #>     Normality (x)         : PASSED   (Shapiro-Wilk p = 0.050)
 #>     Normality (y)         : PASSED   (Shapiro-Wilk p = 0.156)
 #>     Equal variances       : PASSED   (F-test p = 0.937)
+#>     Outliers (1.5 x IQR)  : NOTE     (1 of 90 values outside 1.5 x IQR (y: 1); inspect these values before relying on the result)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -1027,6 +1037,7 @@ analyze(formula = exam_score ~ method, data = tutorial_data)
 #>     Normality (Group: Online): PASSED   (Shapiro-Wilk p = 0.074)
 #>     Normality (Group: Traditional): PASSED   (Shapiro-Wilk p = 0.340)
 #>     Equal variances         : WARNING  (Bartlett's p = 0.042 (unequal variances))
+#>     Outliers (1.5 x IQR)    : NOTE     (2 of 90 values outside 1.5 x IQR (Online: 1, Traditional: 1); inspect these values before relying on the result)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -1136,6 +1147,7 @@ analyze(formula = exam_score ~ pre_test, data = tutorial_data)
 #>     Normality (residuals)   : WARNING  (Shapiro-Wilk p = 0.006, may not be normal)
 #>     Homoscedasticity        : PASSED   (non-constant variance test p = 0.413)
 #>     Residual independence   : WARNING  (Durbin-Watson DW = 1.47, p = 0.010, possible autocorrelation)
+#>     Outliers (residuals)    : PASSED   (no observations with |standardized residual| > 3)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">statease</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,17 @@
       <small>Source: <a href="https://github.com/DevWebWacky/statease/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.5.0" id="statease-150">statease 1.5.0<a class="anchor" aria-label="anchor" href="#statease-150"></a></h2>
+<ul><li>
+<code><a href="../reference/analyze.html">analyze()</a></code> now routes a formula with a binary outcome and at least one numeric predictor to <code><a href="../reference/logistic_interpret.html">logistic_interpret()</a></code>.</li>
+<li>
+<code><a href="../reference/logistic_interpret.html">logistic_interpret()</a></code> now accepts text and factor outcomes (these previously failed with an error) and states which level is modelled as the event. Numeric outcomes must be coded 0/1.</li>
+<li>Assumption checks now include an outlier note: the 1.5 x IQR rule within each group or variable for <code><a href="../reference/ttest_interpret.html">ttest_interpret()</a></code>, <code><a href="../reference/anova_interpret.html">anova_interpret()</a></code> and <code><a href="../reference/cor_interpret.html">cor_interpret()</a></code>, and standardized residuals (|r| &gt; 3) for <code><a href="../reference/reg_interpret.html">reg_interpret()</a></code>, <code><a href="../reference/mlr_interpret.html">mlr_interpret()</a></code> and <code><a href="../reference/anova2_interpret.html">anova2_interpret()</a></code>. Outliers are reported as a NOTE, never a WARNING.</li>
+<li>The bundled Shiny app (<code>run_app()</code>) has a study design / context box on every analysis tab, shows the installed package version on its About page, and <code>run_app()</code> now tells you which suggested packages are missing instead of failing with an obscure error.</li>
+<li>Reworded the relationship sentence in <code><a href="../reference/cor_interpret.html">cor_interpret()</a></code> output.</li>
+<li>Removed the hosted web version of the app and deployment metadata from <code>inst/shiny</code>. Use <code>statease::run_app()</code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.4.0" id="statease-140">statease 1.4.0<a class="anchor" aria-label="anchor" href="#statease-140"></a></h2><p class="text-muted">CRAN release: 2026-08-20</p>
 </div>

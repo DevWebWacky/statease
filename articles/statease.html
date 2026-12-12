@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">statease</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,7 +58,7 @@
                         <h4 data-toc-skip class="author">Uwakmfon
 Paul</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
+            <h4 data-toc-skip class="date">2026-12-12</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/DevWebWacky/statease/blob/master/vignettes/statease.Rmd" class="external-link"><code>vignettes/statease.Rmd</code></a></small>
       <div class="d-none name"><code>statease.Rmd</code></div>
@@ -192,6 +192,7 @@ normality check.</p>
 <span><span class="co">#&gt;     Normality (x)         : PASSED   (Shapiro-Wilk p = 0.050)</span></span>
 <span><span class="co">#&gt;     Normality (y)         : PASSED   (Shapiro-Wilk p = 0.156)</span></span>
 <span><span class="co">#&gt;     Equal variances       : PASSED   (F-test p = 0.937)</span></span>
+<span><span class="co">#&gt;     Outliers (1.5 x IQR)  : NOTE     (1 of 90 values outside 1.5 x IQR (y: 1); inspect these values before relying on the result)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -233,6 +234,7 @@ normality check.</p>
 <span><span class="co">#&gt; -----------------------------------------------------------------</span></span>
 <span><span class="co">#&gt;   Assumption Checks:</span></span>
 <span><span class="co">#&gt;     Normality (x)         : WARNING  (Shapiro-Wilk p = 0.005, may not be normal)</span></span>
+<span><span class="co">#&gt;     Outliers (1.5 x IQR)  : NOTE     (1 of 90 values outside 1.5 x IQR; inspect these values before relying on the result)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -275,6 +277,7 @@ normality check.</p>
 <span><span class="co">#&gt;   Assumption Checks:</span></span>
 <span><span class="co">#&gt;     Normality (x)         : WARNING  (Shapiro-Wilk p = 0.005, may not be normal)</span></span>
 <span><span class="co">#&gt;     Normality (y)         : PASSED   (Shapiro-Wilk p = 0.282)</span></span>
+<span><span class="co">#&gt;     Outliers (1.5 x IQR)  : NOTE     (5 of 90 values outside 1.5 x IQR; inspect these values before relying on the result)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -322,6 +325,7 @@ normality check.</p>
 <span><span class="co">#&gt;     Normality (Group: Online): PASSED   (Shapiro-Wilk p = 0.074)</span></span>
 <span><span class="co">#&gt;     Normality (Group: Traditional): PASSED   (Shapiro-Wilk p = 0.340)</span></span>
 <span><span class="co">#&gt;     Equal variances         : WARNING  (Bartlett's p = 0.042 (unequal variances))</span></span>
+<span><span class="co">#&gt;     Outliers (1.5 x IQR)    : NOTE     (2 of 90 values outside 1.5 x IQR (Online: 1, Traditional: 1); inspect these values before relying on the result)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -390,6 +394,7 @@ scores:</p>
 <span><span class="co">#&gt;   Assumption Checks:</span></span>
 <span><span class="co">#&gt;     Normality (residuals)   : PASSED   (Shapiro-Wilk p = 0.181)</span></span>
 <span><span class="co">#&gt;     Equal variances (cells) : PASSED   (Bartlett's p = 0.104)</span></span>
+<span><span class="co">#&gt;     Outliers (residuals)    : PASSED   (no observations with |standardized residual| &gt; 3)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -549,6 +554,7 @@ pass/fail outcome:</p>
 <span><span class="co">#&gt;     Normality (x)           : PASSED   (Shapiro-Wilk p = 0.282, Pearson only)</span></span>
 <span><span class="co">#&gt;     Normality (y)           : WARNING  (Shapiro-Wilk p = 0.005, Pearson only, may not be normal)</span></span>
 <span><span class="co">#&gt;     Linearity               : NOTE     (visual inspection is recommended, not testable numerically)</span></span>
+<span><span class="co">#&gt;     Outliers (1.5 x IQR)    : NOTE     (2 of 180 values outside 1.5 x IQR (Pre-Test Score: 1, Exam Score: 1); inspect these values before relying on the result)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -559,8 +565,8 @@ pass/fail outcome:</p>
 <span><span class="co">#&gt; -----------------------------------------------------------------</span></span>
 <span><span class="co">#&gt;   Interpretation:</span></span>
 <span><span class="co">#&gt;   The correlation is not statistically significant (p = 0.9720 &gt; alpha 0.05).</span></span>
-<span><span class="co">#&gt;   The relationship between Pre-Test Score and Exam Score is</span></span>
-<span><span class="co">#&gt;   negligible and negative (as one variable increases, the other tends to decrease) in direction.</span></span>
+<span><span class="co">#&gt;   The relationship between Pre-Test Score and Exam Score is negligible,</span></span>
+<span><span class="co">#&gt;   and its direction is negative (as one variable increases, the other tends to decrease).</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   WARNING: One or both variables may not be normally distributed. Consider using method = 'spearman' instead.</span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------</span></span></code></pre></div>
@@ -591,6 +597,7 @@ pass/fail outcome:</p>
 <span><span class="co">#&gt; -----------------------------------------------------------------</span></span>
 <span><span class="co">#&gt;   Assumption Checks:</span></span>
 <span><span class="co">#&gt;     Linearity               : NOTE     (visual inspection is recommended, not testable numerically)</span></span>
+<span><span class="co">#&gt;     Outliers (1.5 x IQR)    : NOTE     (2 of 180 values outside 1.5 x IQR (Pre-Test Score: 1, Exam Score: 1); inspect these values before relying on the result)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -601,8 +608,8 @@ pass/fail outcome:</p>
 <span><span class="co">#&gt; -----------------------------------------------------------------</span></span>
 <span><span class="co">#&gt;   Interpretation:</span></span>
 <span><span class="co">#&gt;   The correlation is not statistically significant (p = 0.4826 &gt; alpha 0.05).</span></span>
-<span><span class="co">#&gt;   The relationship between Pre-Test Score and Exam Score is</span></span>
-<span><span class="co">#&gt;   negligible and positive (as one variable increases, the other tends to increase) in direction.</span></span>
+<span><span class="co">#&gt;   The relationship between Pre-Test Score and Exam Score is negligible,</span></span>
+<span><span class="co">#&gt;   and its direction is positive (as one variable increases, the other tends to increase).</span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------</span></span></code></pre></div>
 <hr>
 </div>
@@ -642,6 +649,7 @@ pass/fail outcome:</p>
 <span><span class="co">#&gt;     Normality (residuals)   : WARNING  (Shapiro-Wilk p = 0.006, may not be normal)</span></span>
 <span><span class="co">#&gt;     Homoscedasticity        : PASSED   (non-constant variance test p = 0.413)</span></span>
 <span><span class="co">#&gt;     Residual independence   : WARNING  (Durbin-Watson DW = 1.47, p = 0.010, possible autocorrelation)</span></span>
+<span><span class="co">#&gt;     Outliers (residuals)    : PASSED   (no observations with |standardized residual| &gt; 3)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -687,6 +695,7 @@ pass/fail outcome:</p>
 <span><span class="co">#&gt;     Normality (residuals)   : WARNING  (Shapiro-Wilk p = 0.005, may not be normal)</span></span>
 <span><span class="co">#&gt;     Homoscedasticity        : PASSED   (non-constant variance test p = 0.105)</span></span>
 <span><span class="co">#&gt;     Residual independence   : WARNING  (Durbin-Watson DW = 1.48, p = 0.010, possible autocorrelation)</span></span>
+<span><span class="co">#&gt;     Outliers (residuals)    : PASSED   (no observations with |standardized residual| &gt; 3)</span></span>
 <span><span class="co">#&gt;     Multicollinearity (VIF) : PASSED   (max VIF = 1.0, threshold = 5)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
@@ -730,11 +739,11 @@ pass/fail outcome:</p>
 <span>  <span class="va">passed</span> <span class="op">~</span> <span class="va">pre_test</span> <span class="op">+</span> <span class="va">age</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">tutorial_data</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Waiting for profiling to be done...</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; -- statease Logistic Regression Report --------------------------</span></span>
 <span><span class="co">#&gt;   Outcome      : passed</span></span>
+<span><span class="co">#&gt;   Event modeled: 1 (compared with 0)</span></span>
 <span><span class="co">#&gt;   Predictors   : pre_test, age</span></span>
 <span><span class="co">#&gt;   N            : 90</span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------</span></span>
@@ -999,6 +1008,7 @@ use!</p>
 <span><span class="co">#&gt;     Normality (x)         : PASSED   (Shapiro-Wilk p = 0.050)</span></span>
 <span><span class="co">#&gt;     Normality (y)         : PASSED   (Shapiro-Wilk p = 0.156)</span></span>
 <span><span class="co">#&gt;     Equal variances       : PASSED   (F-test p = 0.937)</span></span>
+<span><span class="co">#&gt;     Outliers (1.5 x IQR)  : NOTE     (1 of 90 values outside 1.5 x IQR (y: 1); inspect these values before relying on the result)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -1037,6 +1047,7 @@ use!</p>
 <span><span class="co">#&gt;     Normality (Group: Online): PASSED   (Shapiro-Wilk p = 0.074)</span></span>
 <span><span class="co">#&gt;     Normality (Group: Traditional): PASSED   (Shapiro-Wilk p = 0.340)</span></span>
 <span><span class="co">#&gt;     Equal variances         : WARNING  (Bartlett's p = 0.042 (unequal variances))</span></span>
+<span><span class="co">#&gt;     Outliers (1.5 x IQR)    : NOTE     (2 of 90 values outside 1.5 x IQR (Online: 1, Traditional: 1); inspect these values before relying on the result)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -1140,6 +1151,7 @@ use!</p>
 <span><span class="co">#&gt;     Normality (residuals)   : WARNING  (Shapiro-Wilk p = 0.006, may not be normal)</span></span>
 <span><span class="co">#&gt;     Homoscedasticity        : PASSED   (non-constant variance test p = 0.413)</span></span>
 <span><span class="co">#&gt;     Residual independence   : WARNING  (Durbin-Watson DW = 1.47, p = 0.010, possible autocorrelation)</span></span>
+<span><span class="co">#&gt;     Outliers (residuals)    : PASSED   (no observations with |standardized residual| &gt; 3)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   NOTE: Assumption checks are diagnostic tools and may be</span></span>
 <span><span class="co">#&gt;   influenced by sample size and other characteristics of the</span></span>
@@ -1446,7 +1458,7 @@ between two related measurements:</p>
 <p>For users who prefer a point-and-click interface, statease includes a
 built-in Shiny app:</p>
 <div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">statease</span><span class="fu">::</span><span class="fu"><a href="../reference/run_app.html">run_app</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">statease</span><span class="fu">::</span><span class="fu">run_app</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>This launches an interactive web application where you can upload
 your data, select variables, and run any statease function without
 writing code.</p>

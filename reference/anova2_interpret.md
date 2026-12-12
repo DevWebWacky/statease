@@ -81,6 +81,7 @@ print(result)
 #>   Assumption Checks:
 #>     Normality (residuals)   : PASSED   (Shapiro-Wilk p = 0.936)
 #>     Equal variances (cells) : PASSED   (Bartlett's p = 0.584)
+#>     Outliers (residuals)    : PASSED   (no observations with |standardized residual| > 3)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the

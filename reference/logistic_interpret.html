@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">statease</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,6 +69,13 @@ method, echoed back in the printed report. Default NULL.</p></dd>
 regression results and interpretation. Use <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> to
 display the formatted report.</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>For a numeric outcome, 1 is the event and 0 the reference. For a
+text or factor outcome, the second level (alphabetically, unless the
+factor levels have been set) is modelled as the event. The report
+always states which level was modelled.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -80,11 +87,11 @@ display the formatted report.</p>
 <span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">logistic_interpret</span><span class="op">(</span><span class="va">passed</span> <span class="op">~</span> <span class="va">study_hours</span> <span class="op">+</span> <span class="va">attendance</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Sample size is small (n &lt; 20). Interpret results with caution.</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>glm.fit: fitted probabilities numerically 0 or 1 occurred</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting for profiling to be done...</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -- statease Logistic Regression Report --------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Outcome      : passed</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Event modeled: 1 (compared with 0)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Predictors   : study_hours, attendance</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   N            : 15</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -----------------------------------------------------------------</span>

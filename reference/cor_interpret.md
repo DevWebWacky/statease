@@ -77,6 +77,7 @@ print(result)
 #>     Normality (x)           : PASSED   (Shapiro-Wilk p = 0.703, Pearson only)
 #>     Normality (y)           : PASSED   (Shapiro-Wilk p = 0.426, Pearson only)
 #>     Linearity               : NOTE     (visual inspection is recommended, not testable numerically)
+#>     Outliers (1.5 x IQR)    : PASSED   (no values outside 1.5 x IQR)
 #> 
 #>   NOTE: Assumption checks are diagnostic tools and may be
 #>   influenced by sample size and other characteristics of the
@@ -87,8 +88,8 @@ print(result)
 #> -----------------------------------------------------------------
 #>   Interpretation:
 #>   The correlation is statistically significant (p = 0.0000 < alpha 0.05).
-#>   The relationship between Variable 1 and Variable 2 is
-#>   very large and positive (as one variable increases, the other tends to increase) in direction.
+#>   The relationship between Variable 1 and Variable 2 is very large,
+#>   and its direction is positive (as one variable increases, the other tends to increase).
 #> -----------------------------------------------------------------
 #> 
 ```

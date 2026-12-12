@@ -1,22 +1,18 @@
 ## R CMD check results
-0 errors | 0 warnings | 1 note
-
-## Notes
-* checking for future file timestamps: unable to verify current time
-  This is a local network issue and not related to the package itself.
+0 errors | 0 warnings | 0 notes
 
 ## Comments to CRAN
-This is a submission of statease v1.4.0.
+This is a submission of statease 1.5.0.
 
 Changes in this version:
-1. Assumption checks (normality, variance homogeneity, multicollinearity,
-   and others depending on the test) are now printed by default in
-   every relevant interpretation function, rather than requiring a
-   separate check_assumptions() call.
-2. Added a context argument across all inferential functions and
-   analyze(), letting users describe their study design and have it
-   echoed back alongside the interpretation.
-3. Bug fixes: a boundary-labelling issue in power_interpret(), a
-   display bug in anova2_interpret(), a duplicated internal warning
-   in chisq_interpret(), and a silent failure in homoscedasticity
-   checking when lm()/glm() is fit inside a wrapper function.
+1. analyze() now routes a formula with a binary outcome and a numeric
+   predictor to logistic_interpret().
+2. logistic_interpret() now accepts text and factor outcomes, which
+   previously failed with an error, and reports which level is modelled
+   as the event.
+3. The assumption checks now include outlier notes (the 1.5 x IQR rule
+   and standardized residuals).
+4. Bundled Shiny app: added a study-design context field on each tab and
+   a clear message from run_app() when suggested packages are missing.
+   Removed deployment metadata from inst/shiny.
+5. Minor wording fix in cor_interpret().

@@ -16,8 +16,7 @@ statease does not replace statistical judgment. It cannot know your study
 design, whether your sample was randomly selected, or whether an assumption
 violation matters for your particular use case, no automated tool can.
 What it does is surface the diagnostic information a careful analyst would
-normally have to compute separately (normality, variance homogeneity,
-multicollinearity, and several others depending on the test), clearly
+normally have to compute separately (normality, variance homogeneity, multicollinearity, outliers, and several others depending on the test), clearly
 labelled as **PASSED**, **WARNING**, or **NOTE**, so that information is in
 front of you at the moment you read the result rather than something you
 have to remember to go check yourself.
@@ -41,12 +40,23 @@ For the development version from GitHub:
 # install.packages("devtools")
 devtools::install_github("DevWebWacky/statease")
 ```
+## Interactive app
+
+If you prefer point-and-click, statease includes a Shiny app that runs the
+same functions on a CSV file you upload:
+
+```r
+statease::run_app()
+```
+
+It needs the shinydashboard, shinyjs and DT packages installed; `run_app()`
+tells you if any are missing.
 
 ## Functions
 
 | Function | What it does |
 |---|---|
-| `analyze()` | Master function - auto-detects and runs the right test |
+| `analyze()` | Master function - auto-detects and runs the right test, including logistic regression for binary outcomes  |
 | `describe()` | Descriptive statistics with interpretation |
 | `ttest_interpret()` | T-tests, with normality and variance checks by default |
 | `anova_interpret()` | One-way ANOVA with Tukey post-hoc, eta squared, and assumption checks |
@@ -58,7 +68,7 @@ devtools::install_github("DevWebWacky/statease")
 | `cor_interpret()` | Correlation (Pearson, Spearman, Kendall) with linearity notes |
 | `reg_interpret()` | Simple linear regression with normality, homoscedasticity, and independence checks |
 | `mlr_interpret()` | Multiple linear regression, adding multicollinearity (VIF) checks |
-| `logistic_interpret()` | Logistic regression with odds ratios and a separation diagnostic |
+| `logistic_interpret()` | Logistic regression with odds ratios, the modelled event stated explicitly, and a separation diagnostic |
 | `mannwhitney_interpret()` | Mann-Whitney U test (non-parametric) |
 | `wilcoxon_interpret()` | Wilcoxon Signed Rank test (non-parametric) |
 | `kruskal_interpret()` | Kruskal-Wallis test with post-hoc comparisons |
@@ -66,6 +76,7 @@ devtools::install_github("DevWebWacky/statease")
 | `check_assumptions()` | Run the same assumption checks on their own, before choosing a test |
 | `power_interpret()` | Statistical power analysis and sample size calculation |
 | `interpret_p()` | Standalone p-value interpreter |
+| `run_app()` | Launch the point-and-click Shiny app |
 
 ## Usage
 
@@ -139,6 +150,7 @@ automatically, whether or not anything is wrong:
     Normality (Group 1)    : PASSED   (Shapiro-Wilk p = 0.342)
     Normality (Group 2)    : WARNING  (Shapiro-Wilk p = 0.012, may not be normal)
     Equal variances        : PASSED   (Levene's p = 0.501)
+    Outliers (1.5 x IQR)   : NOTE     (1 of 20 values outside 1.5 x IQR (x: 1); inspect these values before relying on the result)
 
   NOTE: Assumption checks are diagnostic tools and may be
   influenced by sample size and other characteristics of the
@@ -151,10 +163,10 @@ automatically, whether or not anything is wrong:
 Checks are labelled one of three ways:
 - **PASSED** : the package tested this and found no evidence of a problem
 - **WARNING** : the package detected something worth your attention
-- **NOTE** : something relevant to interpretation that the package cannot
-  test automatically (independence of observations, for example, is a
-  property of how the data was collected, not something computable from
-  the numbers themselves)
+- **NOTE** — something relevant to interpretation that the package either
+  cannot test (independence of observations is a property of how the data
+  was collected) or can flag but cannot judge (whether an extreme value is a
+  data error or a real observation)
 
 ## Why statease?
 
@@ -166,6 +178,16 @@ that interpretation responsibly. It's built for:
 - Educators teaching statistical concepts
 
 ## Changelog
+
+### v1.5.0
+- `analyze()` routes binary outcomes with a numeric predictor to logistic
+  regression
+- `logistic_interpret()` accepts text and factor outcomes and states which
+  level is modelled as the event
+- Outlier notes added to the assumption checks
+- Bundled Shiny app: context box on every analysis tab, dynamic version
+  display, and a clear message when suggested packages are missing
+- Hosted web version of the app removed; use `statease::run_app()`
 
 ### v1.4.0
 - Assumption checks are now printed by default in every relevant

@@ -5,6 +5,11 @@
 #' @param conf.level Confidence level. Default 0.95.
 #' @param context Optional description of the study design or sampling
 #'   method, echoed back in the printed report. Default NULL.
+#' @details
+#' For a numeric outcome, 1 is the event and 0 the reference. For a
+#' text or factor outcome, the second level (alphabetically, unless the
+#' factor levels have been set) is modelled as the event. The report
+#' always states which level was modelled.
 #'
 #' @return An object of class \code{statease_logistic} containing logistic
 #'   regression results and interpretation. Use \code{print()} to
@@ -43,7 +48,7 @@ logistic_interpret <- function(formula, data, conf.level = 0.95, context = NULL)
     }
   }
 
-  # --- Check outcome is binary ---
+  #Check outcome is binary
   outcome_vals <- unique(na.omit(data[[outcome]]))
   if (length(outcome_vals) != 2) {
     stop(sprintf(
@@ -51,35 +56,50 @@ logistic_interpret <- function(formula, data, conf.level = 0.95, context = NULL)
       outcome))
   }
 
-  # --- Sample size check ---
+  # Make the modeled event explicit
+  if (is.numeric(data[[outcome]])) {
+    if (!all(outcome_vals %in% c(0, 1))) {
+      stop(sprintf(
+        "Numeric outcome '%s' must be coded 0/1 (1 = event).", outcome))
+    }
+    event_level     <- "1"
+    reference_level <- "0"
+  } else {
+    data[[outcome]] <- droplevels(as.factor(data[[outcome]]))
+    lv              <- levels(data[[outcome]])
+    reference_level <- lv[1]
+    event_level     <- lv[2]
+  }
+
+  #Sample size check
   n <- nrow(na.omit(data[, vars]))
   if (n < 20) {
     warning("Sample size is small (n < 20). Interpret results with caution.")
   }
 
-  # --- Run logistic regression ---
+  #Run logistic regression
   model          <- glm(formula, data = data, family = binomial())
   model$call$data <- data
   model_sum <- summary(model)
   coefs     <- coef(model_sum)
   ci <- tryCatch(
-    confint(model, level = conf.level),
+    suppressMessages(confint(model, level = conf.level)),
     error = function(e) confint.default(model, level = conf.level),
     warning = function(w) confint.default(model, level = conf.level)
   )
 
-  # --- Odds ratios ---
+  # Odds ratios
   or     <- exp(coef(model))
   or_ci  <- exp(ci)
 
-  # --- Nagelkerke R-squared ---
+  #Nagelkerke R-squared
   null_dev  <- model$null.deviance
   res_dev   <- model$deviance
   n_obs     <- model$df.null + 1
   cox_snell <- 1 - exp((res_dev - null_dev) / n_obs)
   nagelkerke <- cox_snell / (1 - exp(-null_dev / n_obs))
 
-  # --- R-squared label ---
+  #R-squared label
   r_sq_label <- if (nagelkerke < 0.01) {
     "negligible"
   } else if (nagelkerke < 0.09) {
@@ -90,7 +110,7 @@ logistic_interpret <- function(formula, data, conf.level = 0.95, context = NULL)
     "large"
   }
 
-  # --- Overall model significance (likelihood ratio test) ---
+  # Overall model significance (likelihood ratio test)
   chi_model <- null_dev - res_dev
   df_model  <- model$df.null - model$df.residual
   p_model   <- pchisq(chi_model, df_model, lower.tail = FALSE)
@@ -138,7 +158,7 @@ logistic_interpret <- function(formula, data, conf.level = 0.95, context = NULL)
     )
   }
 
-  # --- Assumption checks ---
+  #Assumption checks
   assumption_checks <- list()
 
   n_predictors <- length(predictors)
@@ -177,6 +197,8 @@ logistic_interpret <- function(formula, data, conf.level = 0.95, context = NULL)
     context           = context,
     df_model          = df_model,
     p_model           = p_model,
+    event_level     = event_level,
+    reference_level = reference_level,
     model_sig         = model_sig,
     predictor_results = predictor_results,
     conf.level        = conf.level,
@@ -192,6 +214,8 @@ print.statease_logistic <- function(x, ...) {
   cat("\n")
   cat("-- statease Logistic Regression Report --------------------------\n")
   cat(sprintf("  Outcome      : %s\n", x$outcome))
+  cat(sprintf("  Event modeled: %s (compared with %s)\n",
+              x$event_level, x$reference_level))
   cat(sprintf("  Predictors   : %s\n", paste(x$predictors, collapse = ", ")))
   cat(sprintf("  N            : %d\n", x$n))
   cat("-----------------------------------------------------------------\n")

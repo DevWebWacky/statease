@@ -9,7 +9,7 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/DevWebWacky/statease, https://devwebwacky.github.io/statease/
 BugReports: https://github.com/DevWebWacky/statease/issues
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.0
 Suggests: 
     DT,
     shinydashboard,

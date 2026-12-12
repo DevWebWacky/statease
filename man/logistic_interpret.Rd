@@ -24,6 +24,12 @@ display the formatted report.
 \description{
 Logistic Regression with Plain-English Interpretation
 }
+\details{
+For a numeric outcome, 1 is the event and 0 the reference. For a
+text or factor outcome, the second level (alphabetically, unless the
+factor levels have been set) is modelled as the event. The report
+always states which level was modelled.
+}
 \examples{
 df <- data.frame(
   passed      = c(1,1,0,1,0,1,1,0,1,1,0,0,1,1,0),

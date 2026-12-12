@@ -207,6 +207,9 @@ anova2_interpret <- function(formula, data, type = 2, conf.level = 0.95,
     }
   }
 
+  rs <- .se_check_std_residuals(model)
+  if (!is.null(rs)) assumption_checks[["Outliers (residuals)"]] <- rs
+
   # --- Post-hoc Tukey ---
   aov_model <- aov(formula, data = data)
   tukey_g1  <- NULL

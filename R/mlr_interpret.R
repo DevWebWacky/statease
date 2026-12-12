@@ -163,6 +163,9 @@ mlr_interpret <- function(formula, data, conf.level = 0.95, context = NULL) {
     )
   }
 
+  rs <- .se_check_std_residuals(model)
+  if (!is.null(rs)) assumption_checks[["Outliers (residuals)"]] <- rs
+
   vif_check <- .se_check_vif(model)
   if (!is.null(vif_check)) {
     assumption_checks[["Multicollinearity (VIF)"]] <- list(

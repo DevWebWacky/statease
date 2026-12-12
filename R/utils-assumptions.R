@@ -59,3 +59,72 @@
     }
   )
 }
+
+.se_check_outliers <- function(groups) {
+  # groups: a NAMED list of numeric vectors (one per group or variable)
+  info <- lapply(groups, function(v) {
+    v <- v[is.finite(v)]
+    if (length(v) < 4) {
+      return(list(n = length(v), out = NA_integer_, why = "fewer than 4 values"))
+    }
+    q   <- quantile(v, c(0.25, 0.75), names = FALSE)
+    iqr <- q[2] - q[1]
+    if (iqr == 0) {
+      return(list(n = length(v), out = NA_integer_, why = "IQR is 0"))
+    }
+    list(n   = length(v),
+         out = sum(v < q[1] - 1.5 * iqr | v > q[2] + 1.5 * iqr),
+         why = NA_character_)
+  })
+
+  nm       <- names(groups)
+  out      <- vapply(info, function(i) i$out, integer(1))
+  n_each   <- vapply(info, function(i) i$n, integer(1))
+  assessed <- !is.na(out)
+
+  reasons <- ""
+  if (any(!assessed)) {
+    why     <- vapply(info[!assessed], function(i) i$why, character(1))
+    reasons <- paste0(nm[!assessed], " (", why, ")", collapse = ", ")
+  }
+
+  if (!any(assessed)) {
+    return(list(status = "NOTE",
+                detail = paste0("could not be assessed: ", reasons)))
+  }
+
+  extra     <- if (nzchar(reasons)) paste0("; not assessed: ", reasons) else ""
+  total_out <- sum(out[assessed])
+  total_n   <- sum(n_each[assessed])
+
+  if (total_out == 0) {
+    return(list(status = "PASSED",
+                detail = paste0("no values outside 1.5 x IQR", extra)))
+  }
+
+  hits     <- assessed & out > 0
+  by_group <- if (length(groups) > 1) {
+    paste0(" (", paste0(nm[hits], ": ", out[hits], collapse = ", "), ")")
+  } else ""
+
+  list(status = "NOTE",
+       detail = sprintf(
+         "%d of %d values outside 1.5 x IQR%s; inspect these values before relying on the result%s",
+         total_out, total_n, by_group, extra))
+}
+
+.se_check_std_residuals <- function(model) {
+  r <- tryCatch(rstandard(model), error = function(e) NULL)
+  if (is.null(r)) return(NULL)
+  r     <- r[is.finite(r)]
+  n_out <- sum(abs(r) > 3)
+  if (n_out == 0) {
+    list(status = "PASSED",
+         detail = "no observations with |standardized residual| > 3")
+  } else {
+    list(status = "NOTE",
+         detail = sprintf(
+           "%d of %d observations with |standardized residual| > 3; inspect these observations before relying on the result",
+           n_out, length(r)))
+  }
+}

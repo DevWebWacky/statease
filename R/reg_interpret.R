@@ -144,6 +144,9 @@ reg_interpret <- function(formula, data, conf.level = 0.95, context = NULL) {
     )
   }
 
+  rs <- .se_check_std_residuals(model)
+  if (!is.null(rs)) assumption_checks[["Outliers (residuals)"]] <- rs
+
   output <- list(
     outcome        = outcome,
     predictor      = predictor,

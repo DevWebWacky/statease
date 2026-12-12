@@ -99,6 +99,13 @@ anova_interpret <- function(formula, data, conf.level = 0.95, context = NULL) {
     }
   }
 
+  # Outlier check (IQR rule, within each group)
+  grp_values <- lapply(groups, function(g) {
+    as.numeric(na.omit(data[[outcome]][data[[group_var]] == g]))
+  })
+  names(grp_values) <- groups
+  assumption_checks[["Outliers (1.5 x IQR)"]] <- .se_check_outliers(grp_values)
+
   aov_model   <- aov(formula, data = data)
   aov_sum     <- summary(aov_model)[[1]]
   f_val       <- aov_sum[["F value"]][1]

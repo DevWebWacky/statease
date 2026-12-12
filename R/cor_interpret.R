@@ -77,13 +77,19 @@ cor_interpret <- function(x, y, method = "pearson", conf.level = 0.95,
     detail = "visual inspection is recommended, not testable numerically"
   )
 
-  # --- Run correlation test ---
+  # Outlier check (IQR rule, each variable)
+  ok         <- is.finite(x) & is.finite(y)
+  out_groups <- list(x[ok], y[ok])
+  names(out_groups) <- c(var1_name, var2_name)
+  assumption_checks[["Outliers (1.5 x IQR)"]] <- .se_check_outliers(out_groups)
+
+  #Run correlation test
   result <- cor.test(x, y, method = method, conf.level = conf.level)
   r      <- result$estimate
   p_val  <- result$p.value
   ci     <- result$conf.int
 
-  # --- Effect size label ---
+  # Effect size label
   r_abs   <- abs(r)
   r_label <- if (r_abs < 0.1) {
     "negligible"
@@ -97,7 +103,7 @@ cor_interpret <- function(x, y, method = "pearson", conf.level = 0.95,
     "very large"
   }
 
-  # --- Direction ---
+  #Direction
   direction <- if (r > 0) {
     "positive (as one variable increases, the other tends to increase)"
   } else {
@@ -173,9 +179,9 @@ print.statease_cor <- function(x, ...) {
   cat("-----------------------------------------------------------------\n")
   cat("  Interpretation:\n")
   cat(sprintf("  The correlation is %s.\n", x$sig_label))
-  cat(sprintf("  The relationship between %s and %s is\n",
-              x$var1_name, x$var2_name))
-  cat(sprintf("  %s and %s in direction.\n", x$r_label, x$direction))
+  cat(sprintf("  The relationship between %s and %s is %s,\n",
+              x$var1_name, x$var2_name, x$r_label))
+  cat(sprintf("  and its direction is %s.\n", x$direction))
   if (!is.null(x$normality_note)) {
     cat(sprintf("\n  %s\n", x$normality_note))
   }

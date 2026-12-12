@@ -74,6 +74,17 @@ ttest_interpret <- function(x, y = NULL, mu = 0, paired = FALSE,
     )
   }
 
+  #Outlier check (IQR rule)
+  if (is.null(y)) {
+    out_groups <- list(x = as.numeric(x_clean))
+  } else if (paired) {
+    d_pairs    <- x - y
+    out_groups <- list(differences = as.numeric(d_pairs[!is.na(d_pairs)]))
+  } else {
+    out_groups <- list(x = as.numeric(x_clean), y = as.numeric(na.omit(y)))
+  }
+  assumption_checks[["Outliers (1.5 x IQR)"]] <- .se_check_outliers(out_groups)
+
   if (is.null(y)) {
     test_type  <- "One-Sample T-Test"
     result     <- t.test(x, mu = mu, conf.level = conf.level)

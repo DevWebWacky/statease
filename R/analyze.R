@@ -114,8 +114,19 @@ analyze <- function(x = NULL, y = NULL, data = NULL,
     formula_str <- deparse(formula)
     vars        <- all.vars(formula)
 
-    # MANOVA — cbind in formula
-    if (grepl("cbind", formula_str)) {
+    outcome_vals     <- unique(na.omit(data[[vars[1]]]))
+    has_numeric_pred <- any(vapply(data[vars[-1]], is.numeric, logical(1)))
+
+    # Logistic regression — binary outcome with a numeric predictor
+    if (!grepl("cbind", formula_str) &&
+        length(outcome_vals) == 2 && has_numeric_pred) {
+      message("[statease] Binary outcome detected -> Running Logistic Regression")
+      result <- logistic_interpret(formula, data = data,
+                                   conf.level = conf.level, context = context)
+      print(result)
+
+      # MANOVA — cbind in formula
+    } else if (grepl("cbind", formula_str)) {
       message("[statease] Multiple outcomes detected -> Running MANOVA")
       result <- manova_interpret(formula, data = data,
                                  conf.level = conf.level)
